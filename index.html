@@ -129,7 +129,7 @@
     <div style="margin-top: 50px;"></div> 
     <h1 style="color: var(--primary);">Examen d'initiation à l'IA</h1>
     <p style="font-size: 1.1rem; color: #666;">Introduction à l'Intelligence Artificielle</p>
-     <p style="font-size: 1.1rem; color: #666;">Enseignant: Elvis TCHIMEGNI</p>
+     <p style="font-size: 1.1rem; color: #666;"><strong>Enseignant: Elvis TCHIMEGNI</strong></p>
     <div class="info-box">
         <h3>🔒 Consignes</h3>
         <ul>
@@ -140,9 +140,9 @@
             <li><strong>Tuteur :</strong> Disponible ici, indisponible durant l'examen.</li>
         </ul>
     </div>
-    <div class="input-group"><label>Nom & Prénom</label><input type="text" id="name" placeholder="Ex: Jean Dupont"></div>
+    <div class="input-group"><label>Nom & Prénom</label><input type="text" id="name" placeholder="Ex: ABOA LOUSE"></div>
     <div class="input-group"><label>Établissement</label><input type="text" id="school" placeholder="Ex: Localhost Academy"></div>
-    <div class="input-group"><label>Filière</label><input type="text" id="major" placeholder="Ex: Data Science"></div>
+    <div class="input-group"><label>Filière</label><input type="text" id="major" placeholder="Ex: Administration réseau et système"></div>
     <button class="btn btn-next" style="width: 100%; max-width: 450px; padding: 15px; font-size: 1.2rem; margin-top: 20px;" onclick="startExam()">LANCER L'EXAMEN</button>
     <p style="color: var(--danger); font-size: 0.9rem; margin-top: 10px;">⚠️ Le Tuteur disparaîtra au lancement.</p>
 </div>
@@ -217,6 +217,19 @@ const REQUIRED_Q = 20;
 const PASS_SCORE = 10; 
 const DURATION_MIN = 20; 
 const TEACHER_NAME = "Elvis TCHIMEGNI"; // NOM DE L'ENSEIGNANT
+
+// --- SÉCURITÉ ANTI-REJEU ---
+if (localStorage.getItem("examen_ia_termine") === "true") {
+    document.body.innerHTML = `
+        <div style="display:flex; justify-content:center; align-items:center; height:100vh; flex-direction:column; font-family:sans-serif; text-align:center;">
+            <div style="font-size:4rem;">⛔</div>
+            <h1 style="color:#dc2626;">Accès Refusé</h1>
+            <p style="font-size:1.2rem;">Vous avez déjà soumis votre copie pour cet examen.</p>
+            <p style="color:#666;">Contactez l'enseignant ELVIS TCHIMEGNI.</p>
+        </div>
+    `;
+    throw new Error("Examen déjà passé !"); // Stoppe l'exécution du reste du script
+}
 
 // On coupe la clé en deux pour tromper le robot de GitHub
 const PART_1 = "gsk_"; 
@@ -440,6 +453,8 @@ function genPal() { document.getElementById('palette-grid').innerHTML = quizQues
 function checkFinish(f=false) { if(!f && userAnswers.filter(a=>a===null).length>0) { alert("Il reste des questions vides."); return; } if(!f && !confirm("Envoyer la copie ?")) return; finish(); }
 
 async function finish() {
+   // Marquer l'examen comme terminé définitivement
+    localStorage.setItem("examen_ia_termine", "true");
     clearInterval(timerInterval); document.documentElement.requestFullscreen().catch(e=>{});
     document.getElementById('app-header').style.display='none'; document.getElementById('app-content').style.display='none'; document.getElementById('app-footer').style.display='none'; document.getElementById('cheat-overlay').style.display='none';
     document.getElementById('result-screen').style.display='block';
@@ -499,4 +514,3 @@ async function finish() {
 </script>
 </body>
 </html>
-
